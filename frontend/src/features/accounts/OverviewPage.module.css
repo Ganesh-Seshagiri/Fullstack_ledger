@@ -1,0 +1,547 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.inlineLink {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.topRow {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.balanceCard,
+.accountsCard,
+.txSection {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.balanceCard {
+  grid-column: span 8;
+  justify-content: space-between;
+}
+
+.actionsCard {
+  grid-column: span 4;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.cardSubtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.refreshTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 92px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-surface-elevated);
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color var(--duration-hover) var(--ease-standard),
+    border-color var(--duration-hover) var(--ease-standard),
+    transform var(--duration-button) var(--ease-standard);
+}
+
+.refreshTrigger:hover:not(:disabled) {
+  color: var(--color-ink);
+  border-color: var(--color-hairline-strong);
+}
+
+.refreshTrigger:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.spinIcon {
+  animation: spin 800ms linear infinite;
+}
+
+.balanceSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 76px;
+}
+
+.balanceMain,
+.currencyStack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.currencyBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.valueRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.balanceValue {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+.currencyPill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: var(--color-lime-soft);
+  color: var(--color-lime);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mutedNote {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.partialNote {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-warning-text);
+}
+
+.statsBar {
+  margin: 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-hairline);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.statCell dt {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.statCell dd {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.actionsTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.actionsSub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.actionStack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.actionLimeBtn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-input);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background-color: var(--color-lime);
+  color: var(--color-on-lime);
+  transition:
+    transform var(--duration-button) var(--ease-standard),
+    background-color var(--duration-hover) var(--ease-standard);
+}
+
+.actionLimeBtn:hover:not(:disabled) {
+  background-color: var(--color-lime-hover);
+  transform: translateY(-1px);
+}
+
+.actionLimeBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.actionLimeBtn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.actionBtnLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arrowNudge {
+  transition: transform var(--duration-hover) var(--ease-standard);
+}
+
+.actionLimeBtn:hover:not(:disabled) .arrowNudge,
+.accountTile:hover .arrowNudge {
+  transform: translate(2px, -2px);
+}
+
+.pillTabRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filterPill {
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--color-hairline);
+  background-color: var(--color-surface-well);
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-hover) var(--ease-standard),
+    color var(--duration-hover) var(--ease-standard),
+    transform var(--duration-button) var(--ease-standard);
+}
+
+.filterPill:hover {
+  color: var(--color-ink);
+}
+
+.filterPill:active {
+  transform: scale(0.96);
+}
+
+.filterPillActive {
+  background-color: var(--color-lime);
+  border-color: var(--color-lime);
+  color: var(--color-on-lime);
+  font-weight: 600;
+}
+
+.viewAllLink {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-lime);
+}
+
+.tileGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.accountTile {
+  min-height: 124px;
+  padding: var(--space-4);
+  border-radius: var(--radius-tile);
+  background-color: var(--color-surface-elevated);
+  border: 1px solid var(--color-hairline);
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  transition:
+    transform var(--duration-hover) var(--ease-standard),
+    border-color var(--duration-hover) var(--ease-standard),
+    background-color var(--duration-hover) var(--ease-standard);
+}
+
+.accountTile:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-hairline-strong);
+  background-color: #303439;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.accountTileCobalt {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.accountTileCobalt:hover {
+  background-color: var(--color-primary-hover);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.tileTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tileStatusChip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-muted);
+}
+
+.tileChipLight {
+  background-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.tileBottom {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tileId {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.78;
+}
+
+.tileBalance {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.addTileButton {
+  min-height: 124px;
+  padding: var(--space-4);
+  border-radius: var(--radius-tile);
+  border: 1.5px dashed rgba(201, 242, 105, 0.35);
+  background-color: transparent;
+  color: var(--color-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-hover) var(--ease-standard),
+    color var(--duration-hover) var(--ease-standard),
+    background-color var(--duration-hover) var(--ease-standard),
+    transform var(--duration-hover) var(--ease-standard);
+}
+
+.addTileButton:hover {
+  border-color: var(--color-lime);
+  color: var(--color-lime);
+  background-color: var(--color-lime-soft);
+  transform: translateY(-2px);
+}
+
+.txSection {
+  gap: var(--space-3);
+}
+
+.txTableWrap {
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-tile);
+  overflow: hidden;
+  background-color: var(--color-surface-well);
+}
+
+.txTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.txTable thead tr {
+  background-color: #15171a;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.txTable th {
+  padding: 11px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.txTable td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--color-hairline);
+  vertical-align: middle;
+}
+
+.txTable tbody tr {
+  transition: background-color var(--duration-hover) var(--ease-standard);
+}
+
+.txTable tbody tr:hover {
+  background-color: var(--color-surface-elevated);
+}
+
+.txTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.alignRight {
+  text-align: right !important;
+}
+
+.mutedCell {
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.amountCell {
+  font-weight: 600;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.sessionBox {
+  padding: 10px 14px;
+  border-radius: var(--radius-input);
+  background-color: var(--color-surface-well);
+  border: 1px solid var(--color-hairline);
+}
+
+.txMobileList {
+  display: none;
+}
+
+@media (max-width: 1060px) {
+  .balanceCard,
+  .actionsCard {
+    grid-column: span 12;
+  }
+
+  .tileGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .balanceValue {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .statsBar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .txTable {
+    display: none;
+  }
+
+  .txMobileList {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .txMobileRow {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .txMobileRow:last-child {
+    border-bottom: none;
+  }
+
+  .txMobileTop,
+  .txMobileBottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .txMobileBottom .mutedCell {
+    white-space: normal;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tileGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

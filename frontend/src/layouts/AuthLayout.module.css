@@ -1,0 +1,180 @@
+.page {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(420px, 540px) 1fr;
+  background-color: var(--color-backdrop);
+}
+
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--space-6) var(--space-8);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+}
+
+.formWrap {
+  width: 100%;
+  max-width: 400px;
+  margin: var(--space-7) auto;
+  padding: var(--space-6);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.headingGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-muted);
+}
+
+.footer {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.showcaseColumn {
+  padding: var(--space-4);
+  display: flex;
+}
+
+.showcaseCanvas {
+  flex: 1;
+  border-radius: var(--radius-shell);
+  border: 1px solid var(--color-hairline);
+  padding: var(--space-7);
+  display: flex;
+  align-items: flex-end;
+  background:
+    radial-gradient(520px 420px at 18% 20%, rgba(201, 242, 105, 0.2) 0%, transparent 65%),
+    radial-gradient(540px 440px at 84% 24%, rgba(79, 109, 245, 0.38) 0%, transparent 66%),
+    radial-gradient(460px 380px at 65% 84%, rgba(79, 109, 245, 0.22) 0%, transparent 70%),
+    var(--color-canvas);
+}
+
+.bentoPreview {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cobaltBanner {
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: var(--shadow-floating);
+}
+
+.pillTag {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: rgba(17, 19, 21, 0.26);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.cobaltTitle {
+  margin: 14px 0 4px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: -0.02em;
+}
+
+.cobaltFormula {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.previewRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.previewTile {
+  padding: var(--space-4);
+  border-radius: var(--radius-tile);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-hairline-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.previewTileLime {
+  padding: var(--space-4);
+  border-radius: var(--radius-tile);
+  background-color: var(--color-lime);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tileLabel {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.tileValue {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.tileLabelDark {
+  font-size: 12px;
+  color: rgba(17, 19, 21, 0.72);
+}
+
+.tileValueDark {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-on-lime);
+}
+
+@media (max-width: 960px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .showcaseColumn {
+    display: none;
+  }
+
+  .formColumn {
+    padding: var(--space-5);
+  }
+}
+
+@media (max-width: 480px) {
+  .formColumn {
+    padding: var(--space-4);
+  }
+
+  .formWrap {
+    margin: var(--space-5) auto;
+    padding: var(--space-5);
+  }
+}

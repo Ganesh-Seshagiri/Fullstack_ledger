@@ -1,0 +1,188 @@
+.wrapper {
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.table thead tr {
+  background-color: var(--color-surface-well);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.table th {
+  padding: 12px 18px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-muted);
+  letter-spacing: 0.02em;
+}
+
+.table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-hairline);
+  vertical-align: middle;
+  color: var(--color-text);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr {
+  transition: background-color var(--duration-hover) var(--ease-standard);
+}
+
+.table tbody tr:hover {
+  background-color: var(--color-surface-elevated);
+}
+
+.alignRight {
+  text-align: right !important;
+}
+
+.idCell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.idLink {
+  font-size: 13px;
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.idLink:hover {
+  color: var(--color-lime);
+}
+
+.shortId {
+  display: none;
+}
+
+@media (max-width: 1160px) {
+  .fullId {
+    display: none;
+  }
+  .shortId {
+    display: inline;
+  }
+}
+
+.currencyCell {
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.dateCell {
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.balanceCell {
+  font-weight: 600;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.unavailable {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-error-text);
+}
+
+.rowActions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.detailLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-lime);
+  padding: 5px 10px;
+  border-radius: 999px;
+  transition: background-color var(--duration-hover) var(--ease-standard);
+}
+
+.detailLink svg {
+  transition: transform var(--duration-hover) var(--ease-standard);
+}
+
+.detailLink:hover {
+  background-color: var(--color-lime-soft);
+  text-decoration: none;
+}
+
+.detailLink:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.mobileList {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .table {
+    display: none;
+  }
+
+  .mobileList {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobileRow {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--color-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mobileRow:last-child {
+    border-bottom: none;
+  }
+
+  .mobileTop,
+  .mobileBottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .mobileTop .idLink {
+    white-space: nowrap;
+  }
+
+  .mobileMeta {
+    font-size: 13px;
+    color: var(--color-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mobileDetailsLink {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-lime);
+  }
+}

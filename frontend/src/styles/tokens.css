@@ -1,0 +1,83 @@
+:root {
+  /* Core Surfaces — Dark Obsidian Bento System */
+  --color-backdrop: #121315;
+  --color-canvas: #191b1d;
+  --color-surface: #222427;
+  --color-surface-elevated: #2a2d31;
+  --color-surface-well: #151719;
+  --color-canvas-soft: #26292d;
+  --color-canvas-subtle: #1d1f22;
+  --color-canvas-navy: #111315;
+
+  /* Brand & Signature Accents (from reference) */
+  --color-primary: #4f6df5;
+  --color-primary-hover: #3e5ce4;
+  --color-primary-soft: rgba(79, 109, 245, 0.16);
+  --color-on-primary: #ffffff;
+
+  --color-lime: #c9f269;
+  --color-lime-hover: #d5f686;
+  --color-lime-soft: rgba(201, 242, 105, 0.14);
+  --color-on-lime: #111315;
+
+  /* Typography Ink */
+  --color-ink: #f4f5f6;
+  --color-text: #eef0f2;
+  --color-muted: #9ba1a6;
+
+  /* Borders & Hairlines */
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-hairline-strong: rgba(255, 255, 255, 0.14);
+
+  /* Semantic Statuses (WCAG AA on dark surfaces) */
+  --color-success: #34d399;
+  --color-success-text: #6ee7b7;
+  --color-success-bg: rgba(16, 185, 129, 0.14);
+
+  --color-error: #f43f5e;
+  --color-error-text: #fda4af;
+  --color-error-bg: rgba(244, 63, 94, 0.15);
+
+  --color-warning: #f59e0b;
+  --color-warning-text: #fcd34d;
+  --color-warning-bg: rgba(245, 158, 11, 0.15);
+
+  /* Radii */
+  --radius-shell: 24px;
+  --radius-card: 20px;
+  --radius-tile: 16px;
+  --radius-input: 12px;
+  --radius-button: 999px;
+  --radius-button-rect: 12px;
+  --radius-modal: 20px;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+
+  /* Shadows */
+  --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-floating: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --duration-button: 140ms;
+  --duration-hover: 180ms;
+  --duration-dropdown: 180ms;
+  --duration-modal: 200ms;
+  --duration-drawer: 220ms;
+  --duration-enter: 240ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --rail-width: 80px;
+  --topbar-height: 76px;
+  --content-max-width: 1280px;
+}

@@ -1,0 +1,34 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.eyeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.eyeButton:hover {
+  background-color: var(--color-surface-elevated);
+  color: var(--color-ink);
+}
+
+.submitButton {
+  width: 100%;
+  margin-top: var(--space-1);
+}
+
+.switchText {
+  margin: var(--space-2) 0 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}

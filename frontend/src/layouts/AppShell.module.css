@@ -1,0 +1,495 @@
+.viewport {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+}
+
+.stage {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  background:
+    radial-gradient(560px 320px at 8% 2%, rgba(201, 242, 105, 0.05) 0%, transparent 72%),
+    var(--color-canvas);
+}
+
+.railDesktop {
+  width: var(--rail-width);
+  flex-shrink: 0;
+  padding: var(--space-5) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 100dvh;
+  border-right: 1px solid var(--color-hairline);
+  background-color: #16181a;
+}
+
+.logoAnchor {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  transition: transform var(--duration-button) var(--ease-standard);
+}
+
+.logoAnchor:hover {
+  transform: scale(1.05);
+  text-decoration: none;
+}
+
+.pillDock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+}
+
+.railSpacer {
+  height: 34px;
+}
+
+.railButton {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-hover) var(--ease-standard),
+    color var(--duration-hover) var(--ease-standard),
+    transform var(--duration-button) var(--ease-standard);
+}
+
+.railButton:hover {
+  background-color: var(--color-surface-elevated);
+  color: var(--color-ink);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.railButton:active {
+  transform: scale(0.95);
+}
+
+.railButtonActive {
+  background-color: var(--color-lime);
+  color: var(--color-on-lime);
+}
+
+.railButtonActive:hover {
+  background-color: var(--color-lime-hover);
+  color: var(--color-on-lime);
+}
+
+.workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  min-height: var(--topbar-height);
+  padding: var(--space-4) var(--space-6) var(--space-3);
+  border-bottom: 1px solid var(--color-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--color-canvas);
+}
+
+.topbarLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--color-hairline-strong);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: transform var(--duration-button) var(--ease-standard), background-color var(--duration-hover) var(--ease-standard);
+}
+
+.menuButton:active {
+  transform: scale(0.95);
+}
+
+.greetingBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.greetingTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 26px;
+  letter-spacing: -0.015em;
+  color: var(--color-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.greetingSub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--color-muted);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  min-width: 0;
+}
+
+.breadcrumbParent {
+  color: var(--color-muted);
+}
+
+.breadcrumbSep {
+  color: #5d646b;
+}
+
+.breadcrumbCurrent {
+  font-weight: 500;
+  color: var(--color-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbarRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.healthPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 92px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-hairline);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--duration-hover) var(--ease-standard), color var(--duration-hover) var(--ease-standard);
+}
+
+.healthDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: currentColor;
+}
+
+.healthOk {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+  border-color: rgba(52, 211, 153, 0.28);
+}
+
+.healthDown {
+  background-color: var(--color-error-bg);
+  color: var(--color-error-text);
+  border-color: rgba(244, 63, 94, 0.28);
+}
+
+.healthChecking {
+  background-color: var(--color-surface);
+  color: var(--color-muted);
+}
+
+.accountMenuWrap {
+  position: relative;
+}
+
+.accountTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 4px 12px 4px 5px;
+  border: 1px solid var(--color-hairline);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-hover) var(--ease-standard),
+    border-color var(--duration-hover) var(--ease-standard),
+    transform var(--duration-button) var(--ease-standard);
+}
+
+.accountTrigger:hover {
+  background-color: var(--color-surface-elevated);
+  border-color: var(--color-hairline-strong);
+}
+
+.accountTrigger:active {
+  transform: scale(0.98);
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background-color: var(--color-lime);
+  color: var(--color-on-lime);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dropdownMenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 240px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-hairline-strong);
+  border-radius: var(--radius-tile);
+  box-shadow: var(--shadow-floating);
+  padding: 6px;
+  z-index: 40;
+  animation: fadeDown var(--duration-dropdown) var(--ease-standard);
+}
+
+.dropdownMeta {
+  padding: 10px 12px;
+}
+
+.dropdownName {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.dropdownEmail {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--color-muted);
+  word-break: break-all;
+}
+
+.dropdownDivider {
+  height: 1px;
+  margin: 4px 0;
+  background-color: var(--color-hairline);
+}
+
+.dropdownItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--duration-hover) var(--ease-standard), color var(--duration-hover) var(--ease-standard);
+}
+
+.dropdownItem:hover {
+  background-color: var(--color-surface-elevated);
+  color: var(--color-lime);
+}
+
+.main {
+  flex: 1;
+  padding: var(--space-5) var(--space-6) var(--space-6);
+}
+
+.contentInner {
+  width: 100%;
+}
+
+.healthAlert {
+  margin-bottom: var(--space-4);
+}
+
+/* Mobile Drawer */
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background-color: rgba(8, 9, 11, 0.78);
+  display: flex;
+  animation: fadeIn var(--duration-drawer) var(--ease-standard);
+}
+
+.drawerPanel {
+  width: 280px;
+  max-width: 85vw;
+  height: 100%;
+  background-color: var(--color-canvas);
+  border-right: 1px solid var(--color-hairline);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  animation: slideRight var(--duration-drawer) var(--ease-standard);
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawerClose {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--color-hairline-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.drawerNav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.drawerLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: var(--color-muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color var(--duration-hover) var(--ease-standard), color var(--duration-hover) var(--ease-standard);
+}
+
+.drawerLink:hover {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.drawerLinkActive {
+  background-color: var(--color-lime);
+  color: var(--color-on-lime);
+}
+
+@media (max-width: 1023px) {
+  .topbar {
+    padding: var(--space-3) var(--space-5);
+  }
+
+  .main {
+    padding: var(--space-4) var(--space-5) var(--space-5);
+  }
+}
+
+@media (max-width: 900px) {
+  .railDesktop {
+    display: none;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .topbar {
+    padding: calc(var(--space-3) + env(safe-area-inset-top, 0px))
+      calc(var(--space-4) + env(safe-area-inset-right, 0px))
+      var(--space-3)
+      calc(var(--space-4) + env(safe-area-inset-left, 0px));
+  }
+
+  .main {
+    padding: var(--space-4)
+      calc(var(--space-4) + env(safe-area-inset-right, 0px))
+      calc(var(--space-5) + env(safe-area-inset-bottom, 0px))
+      calc(var(--space-4) + env(safe-area-inset-left, 0px));
+  }
+}
+
+@media (max-width: 640px) {
+  .healthPill,
+  .triggerLabel,
+  .greetingSub {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .breadcrumbParent,
+  .breadcrumbSep {
+    display: none;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideRight {
+  from { transform: translateX(-16px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
